@@ -4,6 +4,7 @@ A paper-dart flight game over an origami sunset city. Fold, launch, soar — thr
 
 Built for [Make the best flight game](https://make.fun/bounty/best-flight-game-20261220-1200) — a desktop-browser flight game from static files, played with keyboard and mouse.
 
+[![competition](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
 ![rank](https://make.fun/badge/best-flight-game-20261220-1200/Siezy/origami-skies/rank.svg)
 ![reward](https://make.fun/badge/best-flight-game-20261220-1200/Siezy/origami-skies/reward.svg)
 
