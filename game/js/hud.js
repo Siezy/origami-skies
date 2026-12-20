@@ -139,16 +139,13 @@ export class Hud {
     ctx.lineTo(cx - 170, cy); ctx.closePath();
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = PAL.hudInk;
-    ctx.font = '12px sans-serif';
+    ctx.font = '11px sans-serif';
     ctx.textAlign = 'center';
-    for (let d = -60; d <= 60; d += 15) {
-      const hdg = Math.round((deg + d + 360 * 4) % 360 / 15) * 15 % 360;
+    // Degree labels every 30° on the tape (skip the centre, the readout sits there).
+    for (let d = -60; d <= 60; d += 30) {
+      const hdg = Math.round((deg + d + 360 * 4)) % 360;
       const px = cx + d * 2.5;
-      if ((deg + d) % 30 === 0 || Math.abs(((deg + d) % 30)) < 1) {
-        ctx.fillText(String(hdg).padStart(3, '0'), px, cy + 12);
-      } else {
-        ctx.fillRect(px - 1, cy + 2, 2, 6);
-      }
+      if (d !== 0 && px > cx - 160 && px < cx + 160) ctx.fillText(String(hdg).padStart(3, '0'), px, cy + 12);
     }
     ctx.font = 'bold 15px sans-serif';
     ctx.fillText(`${Math.round(deg).toString().padStart(3, '0')}°`, cx, cy + 18);

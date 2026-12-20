@@ -242,16 +242,15 @@ export class Renderer {
 
   drawPlane(plane) {
     const ctx = this.ctx;
-    // Draw the paper plane at its projected position, scaled by distance,
-    // rotated by pitch+roll approximations. Chase view: plane in frame centre-low.
-    const p = this.project(plane.x, plane.y, plane.z);
-    if (!p) return;
-    const s = Math.max(0.35, Math.min(1.6, p.scale * 26));
+    // Chase cam: the dart is anchored to a fixed screen point so it always stays
+    // in frame; size and tilt follow the flight attitude.
+    const s = 2.6 + Math.sin(plane.pitch) * 0.4;
+    const bob = Math.sin(plane.wobbleT * 4) * 2;
+    const anchorY = VIEW_H * 0.56 + bob;
     ctx.save();
-    ctx.translate(p.sx, p.sy);
+    ctx.translate(VIEW_W / 2 + Math.sin(plane.roll) * 30, anchorY);
     ctx.rotate(-plane.roll * 0.55);
-    const pitchK = 1 + Math.sin(plane.pitch) * 0.35;
-    ctx.scale(s, s * pitchK);
+    ctx.scale(s, s * (1 + Math.sin(plane.pitch) * 0.3));
     // Folded paper dart: main wings, body keel, fold shadow.
     ctx.fillStyle = PAL.paperLight;
     ctx.beginPath();

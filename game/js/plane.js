@@ -40,6 +40,8 @@ export class Plane {
     this.heading += Math.sin(this.roll) * 1.5 * dt;
     this.roll *= (1 - 1.8 * dt);
     this.pitch *= (1 - 0.35 * dt);
+    // Ground roll: slight natural nose-up so holding throttle alone can lift off.
+    if (!this.airborne && this.pitch < 0.06) this.pitch += 0.5 * dt;
 
     if (intent.throttleUp) this.throttle = Math.min(THROTTLE_MAX, this.throttle + 0.6 * dt);
     if (intent.throttleDown) this.throttle = Math.max(THROTTLE_MIN, this.throttle - 0.6 * dt);
@@ -52,8 +54,10 @@ export class Plane {
 
     // Gravity bites when slow (stall) — paper falls in soft swoops.
     const stall = Math.max(0, (STALL_SPEED - this.speed) / STALL_SPEED);
-    const climbFromSpeed = this.speed * Math.sin(this.pitch) * 0.55;
-    this.vSpeed = climbFromSpeed - GRAVITY * (0.3 + stall * 2.6) * 10 * (this.airborne ? 1 : 0);
+    // Paper glides: lift is proportional to speed², pitch sets climb angle.
+    const lift = Math.sin(this.pitch) * this.speed * 0.9 + (this.speed / 12) * 1.2;
+    this.vSpeed = lift - (1.0 + stall * 6);
+    if (!this.airborne) this.vSpeed = 0;  // wheels on the tarmac: no drift up
     this.vSpeed = Math.max(-30, Math.min(28, this.vSpeed));
 
     // Integrate.
@@ -71,11 +75,9 @@ export class Plane {
         // Takeoff roll: accelerate, lift off past a threshold speed with pitch up.
         this.y = GROUND_Y;
         this.vSpeed = 0;
-        if (this.speed > 30 && this.pitch > 0.03) {
+        if (this.speed > 26 && this.pitch > 0.02) {
           this.airborne = true;
-          this.vSpeed = 8;
-        } else if (this.speed < 8) {
-          this.speed = Math.max(this.speed, 0);
+          this.vSpeed = 9;
         }
       } else if (this.vSpeed < CRASH_VSPEED || Math.abs(this.roll) > 0.7 || this.pitch < -0.45) {
         this.crashed = true;

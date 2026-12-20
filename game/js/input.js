@@ -40,8 +40,8 @@ export class Input {
   poll() {
     const k = this.keys;
     const intent = {
-      pitchUp: k.has('ArrowDown') || k.has('KeyS'),
-      pitchDown: k.has('ArrowUp') || k.has('KeyW'),
+      pitchUp: k.has('ArrowUp') || k.has('KeyW'),
+      pitchDown: k.has('ArrowDown') || k.has('KeyS'),
       rollLeft: k.has('ArrowLeft') || k.has('KeyA'),
       rollRight: k.has('ArrowRight') || k.has('KeyD'),
       throttleUp: k.has('ShiftLeft') || k.has('ShiftRight') || k.has('Equal'),

@@ -14,6 +14,7 @@ const STATE = { TITLE: 'title', FLYING: 'flying', CRASHED: 'crashed', FINISHED: 
 
 export class Game {
   constructor(canvas) {
+    window.__game = this; // QC / automation handle
     this.canvas = canvas;
     canvas.width = VIEW_W;
     canvas.height = VIEW_H;
@@ -134,3 +135,6 @@ export class Game {
     requestAnimationFrame(this._raf);
   }
 }
+
+// Boot.
+new Game(document.getElementById('game'));
