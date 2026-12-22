@@ -28,23 +28,39 @@ export class World {
         num: i + 1,
       });
     }
-    // Paper buildings flanking the corridor.
+    // Paper buildings flanking the corridor — varied heights give a real skyline.
     this.buildings = [];
     for (let z = 200; z < WORLD_LENGTH; z += 90) {
-      const sides = 2 + Math.floor(rng() * 3);
+      const sides = 3 + Math.floor(rng() * 4);
       for (let s = 0; s < sides; s++) {
         const side = rng() < 0.5 ? -1 : 1;
         const off = 150 + rng() * 420;
+        // Occasional landmark tower; mostly mid-rise with a short tail.
+        const tall = rng() < 0.14;
+        const h = tall ? 170 + rng() * 150 : 20 + rng() * 110;
         this.buildings.push({
           x: side * off,
           z: z + rng() * 70,
           w: 26 + rng() * 34,
-          h: 20 + rng() * 110,
+          h,
           d: 26 + rng() * 30,
           tone: rng(),
           roof: rng() < 0.7,        // has an origami roof fold
+          roofCol: rng(),           // subtle per-roof colour variation
         });
       }
+    }
+    // Ground feature patches: rivers and parks scattered along the course.
+    this.patches = [];
+    for (let i = 0; i < 34; i++) {
+      this.patches.push({
+        x: (rng() * 2 - 1) * 780,
+        z: 200 + rng() * (WORLD_LENGTH - 400),
+        w: 60 + rng() * 180,
+        h: 40 + rng() * 260,
+        kind: rng() < 0.42 ? 'river' : 'park',
+        tone: rng(),
+      });
     }
     // Folded hills further out, drawn as big paper ridges.
     this.hills = [];

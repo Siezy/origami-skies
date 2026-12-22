@@ -21,49 +21,75 @@ export class Hud {
   draw(ctx, plane, world, score, highScore) {
     const ctx2 = ctx;
     ctx2.textAlign = 'left';
+    const nextRing = world.rings.find((q) => !q.passed);
 
     // --- Left stack: airspeed + altitude cards ---
-    this.card(ctx2, 18, 18, 150, 62);
+    this.card(ctx2, 18, 18, 160, 66);
+    ctx2.fillStyle = PAL.accent;
+    ctx2.fillRect(18, 18, 5, 66);
     ctx2.fillStyle = PAL.hudInk;
-    ctx2.font = '11px sans-serif';
-    ctx2.fillText('AIRSPEED', 30, 36);
-    ctx2.font = 'bold 22px sans-serif';
-    ctx2.fillText(`${Math.round(plane.speed * 3.6)} km/h`, 30, 62);
+    ctx2.font = 'bold 11px sans-serif';
+    ctx2.fillText('AIRSPEED', 32, 37);
+    ctx2.font = 'bold 24px sans-serif';
+    ctx2.fillText(`${Math.round(plane.speed * 3.6)} km/h`, 32, 65);
 
-    this.card(ctx2, 18, 88, 150, 62);
+    this.card(ctx2, 18, 92, 160, 66);
+    ctx2.fillStyle = PAL.accent;
+    ctx2.fillRect(18, 92, 5, 66);
     ctx2.fillStyle = PAL.hudInk;
-    ctx2.font = '11px sans-serif';
-    ctx2.fillText('ALTITUDE', 30, 106);
-    ctx2.font = 'bold 22px sans-serif';
-    ctx2.fillText(`${Math.round(plane.y)} m`, 30, 132);
+    ctx2.font = 'bold 11px sans-serif';
+    ctx2.fillText('ALTITUDE', 32, 111);
+    ctx2.font = 'bold 24px sans-serif';
+    ctx2.fillText(`${Math.round(plane.y)} m`, 32, 139);
     // Vertical speed needle.
     ctx2.fillStyle = plane.vSpeed < -6 ? PAL.accent : PAL.foldLine;
-    ctx2.fillRect(150, 128 - Math.max(-18, Math.min(18, plane.vSpeed)), 8, 3);
+    ctx2.fillRect(158, 135 - Math.max(-18, Math.min(18, plane.vSpeed)), 8, 3);
 
     // --- Right stack: throttle + fuel ---
-    this.card(ctx2, VIEW_W - 178, 18, 160, 62);
+    this.card(ctx2, VIEW_W - 188, 18, 170, 66);
+    ctx2.fillStyle = PAL.accent;
+    ctx2.fillRect(VIEW_W - 23, 18, 5, 66);
     ctx2.fillStyle = PAL.hudInk;
-    ctx2.font = '11px sans-serif';
-    ctx2.fillText('THROTTLE', VIEW_W - 166, 36);
-    const tw = 130 * plane.throttle;
+    ctx2.font = 'bold 11px sans-serif';
+    ctx2.fillText('THROTTLE', VIEW_W - 176, 37);
+    const tw = 136 * plane.throttle;
     ctx2.fillStyle = plane.throttle > 0.9 ? PAL.accent : PAL.foldLine;
-    ctx2.fillRect(VIEW_W - 166, 44, tw, 12);
-    ctx2.strokeStyle = PAL.hudInk; ctx2.lineWidth = 1;
-    ctx2.strokeRect(VIEW_W - 166, 44, 130, 12);
+    ctx2.fillRect(VIEW_W - 176, 44, tw, 12);
+    ctx2.strokeStyle = PAL.hudInk; ctx2.lineWidth = 1.5;
+    ctx2.strokeRect(VIEW_W - 176, 44, 136, 12);
 
-    this.card(ctx2, VIEW_W - 178, 88, 160, 62);
+    this.card(ctx2, VIEW_W - 188, 92, 170, 66);
     ctx2.fillStyle = PAL.hudInk;
-    ctx2.font = '11px sans-serif';
-    ctx2.fillText('FUEL', VIEW_W - 166, 106);
-    const fw = 130 * (plane.fuel / FUEL_MAX);
+    ctx2.font = 'bold 11px sans-serif';
+    ctx2.fillText('FUEL', VIEW_W - 176, 111);
+    const fw = 136 * (plane.fuel / FUEL_MAX);
     ctx2.fillStyle = plane.fuel < 20 ? PAL.accent : PAL.paperDark;
-    ctx2.fillRect(VIEW_W - 166, 114, Math.max(0, fw), 12);
+    ctx2.fillRect(VIEW_W - 176, 118, Math.max(0, fw), 12);
     ctx2.strokeStyle = PAL.hudInk;
-    ctx2.strokeRect(VIEW_W - 166, 114, 130, 12);
+    ctx2.lineWidth = 1.5;
+    ctx2.strokeRect(VIEW_W - 176, 118, 136, 12);
     if (plane.fuel <= 0) {
       ctx2.fillStyle = PAL.accent;
       ctx2.font = 'bold 11px sans-serif';
-      ctx2.fillText('GLIDING', VIEW_W - 166, 142);
+      ctx2.fillText('GLIDING', VIEW_W - 176, 146);
+    }
+
+    // --- Next objective chip, top centre ---
+    if (nextRing && plane.airborne) {
+      const dist = Math.max(0, Math.round(nextRing.z - plane.z));
+      ctx2.textAlign = 'center';
+      ctx2.fillStyle = 'rgba(43,26,51,0.82)';
+      ctx2.beginPath();
+      ctx2.roundRect(VIEW_W / 2 - 110, 14, 220, 34, 8);
+      ctx2.fill();
+      ctx2.strokeStyle = PAL.accent; ctx2.lineWidth = 2;
+      ctx2.beginPath();
+      ctx2.roundRect(VIEW_W / 2 - 110, 14, 220, 34, 8);
+      ctx2.stroke();
+      ctx2.fillStyle = PAL.paperLight;
+      ctx2.font = 'bold 16px sans-serif';
+      ctx2.fillText(`NEXT RING ${nextRing.num} — ${dist} m`, VIEW_W / 2, 37);
+      ctx2.textAlign = 'left';
     }
 
     // --- Bottom centre: heading tape ---

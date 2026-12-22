@@ -4,7 +4,7 @@
 import { VIEW_W, VIEW_H, PAL } from './config.js';
 
 export function drawTitle(ctx, highScore) {
-  dim(ctx, 0.45);
+  dim(ctx, 0.28);
   ctx.textAlign = 'center';
   // Title card.
   ctx.fillStyle = PAL.hudPaper;

@@ -118,12 +118,14 @@ export class Game {
     r.beginFrame(this.plane, this.t);
     r.drawSky(this.plane, this.t);
     r.drawGround(this.plane);
+    r.drawPatches(this.world);
     r.drawHills(this.world);
     r.drawRunway(this.plane);
     r.drawBuildings(this.world, this.plane);
     r.drawClouds(this.world);
-    r.drawRings(this.world);
+    r.drawRings(this.world, this.plane);
     r.drawPlane(this.plane);
+    r.drawEffects(this.plane, this.t);
     r.endFrame();
     if (this.state !== STATE.TITLE) {
       this.hud.draw(this.ctx, this.plane, this.world, this.score, this.highScore);
